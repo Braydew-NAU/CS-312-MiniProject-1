@@ -1,0 +1,35 @@
+<%# Include header %>
+<%- include("partials/header") %>
+
+
+<%# html for home page %>
+<h2>All Posts</h2>
+
+<%# if we don't have a post %>
+<% if (posts.length === 0) { %>
+  <%# give them prompt, and then when pressed put them to new post %>
+  <p>No posts yet. <a href="/new">Create one here!</a></p>
+<% } %>
+
+<ul>
+  <%# for each post %>
+  <% posts.forEach(post => { %>
+    <li>
+        <%# show the title content, and then show who created it when %>
+      <h3><%= post.title %></h3>
+      <p><%= post.content %></p>
+      <small>
+        By <%= post.author %> on <%= post.createdAt %>
+      </small>
+      <%# this button will get a post based on post.id %>
+      <form method="GET" action="/posts/<%= post.id %>/edit">
+        <button>Edit</button>
+      </form>
+      <form method="POST" action="/posts/<%= post.id %>?_method=DELETE">
+        <button>Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include("partials/footer") %>

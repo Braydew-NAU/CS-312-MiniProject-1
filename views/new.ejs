@@ -1,0 +1,14 @@
+<%# Including header code %>
+<%- include("partials/header") %> 
+
+<%# Giving html for the new post %>
+<h2>Create a New Post</h2>
+<form action="/posts" method="POST">
+  <input type="text" name="title" placeholder="Title" required>
+  <textarea name="content" placeholder="Write your blog here..." required></textarea>
+  <input type="text" name="author" placeholder="Your Name" required>
+  <button type="submit">Post</button>
+</form>
+
+<%# Including footer format %>
+<%- include("partials/footer") %>
