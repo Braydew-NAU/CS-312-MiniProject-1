@@ -7,24 +7,36 @@ body {
   display: flex;
   flex-direction: column;
   font-family: 'Times New Roman', Times, serif, sans-serif;
+  background-color: #f8f8f8;
 }
 
 main {
-  flex: 1; /* This pushes the footer to the bottom if content is short */
-  padding: 1rem;
+  flex: 1;
+  padding: 1rem 2rem;
 }
 
 header, footer {
-  /* Giving footer and header color for style */
   background: #054f05;
   color: #f8f5f5;
-  padding: 1rem;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-header a, footer a {
-  /* This is for the text for footer and header */
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+header nav a {
   color: #f0f0f0;
   text-decoration: none;
+  margin-left: 1rem;
+}
+
+header nav a:hover {
+  text-decoration: underline;
 }
 
 form {
@@ -36,6 +48,7 @@ input, textarea, button {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0.5rem;
+  font-family: inherit;
 }
 
 button {
@@ -44,6 +57,7 @@ button {
   border: 1px solid #054f05;
   cursor: pointer;
   border-radius: 4px;
+  transition: background 0.3s, color 0.3s;
 }
 
 button:hover {
@@ -51,12 +65,100 @@ button:hover {
   color: #D5C58A;
 }
 
-ul {
-  list-style: none;
-  padding: 1rem;
+/* ---------- BLOG GRID ---------- */
+
+.posts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0;
 }
 
-li {
-  border-bottom: 1px solid #f3eeee;
-  padding: 1rem 0;
+.post {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-left: 5px solid #054f05;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.post:hover {
+  transform: translateY(-5px);
+}
+
+.post h2 {
+  color: #054f05;
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.post p {
+  color: #333;
+  line-height: 1.5;
+}
+
+.post small {
+  display: block;
+  margin-top: 0.5rem;
+  color: #777;
+  font-style: italic;
+}
+
+.post-actions {
+  margin-top: 0.5rem;
+}
+
+.post-actions a,
+.post-actions button {
+  display: inline-block;
+  margin-right: 0.4rem;
+  text-decoration: none;
+  background-color: #D5C58A;
+  color: #054f05;
+  border: 1px solid #054f05;
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.post-actions a:hover,
+.post-actions button:hover {
+  background-color: #054f05;
+  color: #D5C58A;
+}
+
+/* ---------- SIGNIN & SIGNUP FORM (centered) ---------- */
+
+.auth-container {
+  max-width: 400px;
+  margin: 5rem auto; /* centers horizontally */
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left: 5px solid #054f05;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.auth-container h2 {
+  color: #054f05;
+  margin-bottom: 1rem;
+}
+
+.auth-container form {
+  text-align: left; /* keeps labels and inputs aligned */
+}
+
+.auth-container p {
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  margin-top: auto;
 }
